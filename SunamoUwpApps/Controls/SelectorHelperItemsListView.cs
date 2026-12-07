@@ -13,7 +13,11 @@ internal sealed partial class SelectorHelperItemsListView : ListView
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
         base.PrepareContainerForItemOverride(element, item);
-        ((ContentControl)element).Content = CreateRow(item);
+        // A template set by the caller replaces the default row
+        if (ItemTemplate == null && ItemTemplateSelector == null)
+        {
+            ((ContentControl)element).Content = CreateRow(item);
+        }
     }
 
     /// <summary>Creates two lines of text followed by the three action buttons.</summary>
